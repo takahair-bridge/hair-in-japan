@@ -937,6 +937,7 @@ function currentText(){
   en.push(extra+wantLineEn());
   var lgt=(ak.indexOf('lighten')>=0&&!hennaBlocked())?'I understand lightening takes around four hours. ':'';
   en.push((ta?ta.en+' ':'')+lgt+'About how long should I set aside? Thank you for reading this.');
+  en.push('\u2014 via @takahair_bridge');   // 2026-12-17 英語の文の最後に印（日本語の側には置かない）
   var wl=warnLines();
   var ja=[];
   ja.push(jaGreet());
