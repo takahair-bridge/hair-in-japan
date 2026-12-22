@@ -435,12 +435,13 @@ var L={
 var lang='en';
 
 /* 表紙の見出し 3案（検証用・確定したら1つ残す） */
-/* ===================== 数えるのは二つだけ =====================
+/* ===================== 数えるのは三つだけ =====================
+   ・view 開いた（同じ訪問の中で1回だけ）
    ・reach 最後まで行った   ・copy コピーした
    名前も文面もお客様の答えそのものも送らない。Cookieも使わない。
    失敗しても画面は止めない（画像の読み込みとして投げるだけ）。 */
 var TRACK_URL='https://script.google.com/macros/s/AKfycbxBv2a450pD_4AqkjQgt2dwyST-xzV5Anq69es8MFdb_ZRB94M74NuemP36KD0QKX95/exec';
-var TRACKED={reach:false,copy:false};
+var TRACKED={view:false,reach:false,copy:false};
 function trackSrc(){
   /* ★v31 ①URLの ?src= を最優先で見る。
        InstagramとTikTokのアプリ内ブラウザは referrer を送らないことが多く、
@@ -486,6 +487,12 @@ function track(t){
 }
 
 var A={},idx=-1,lines=[],tab='short',resident=false;
+/* 開いた回数（答える前に送るので、髪質などは空のまま） */
+(function(){
+  var seen='';
+  try{ seen=sessionStorage.getItem('bridge_v_hij')||''; sessionStorage.setItem('bridge_v_hij','1'); }catch(e){}
+  if(!seen) track('view');
+})();
 var HIST=[],PRESET=null;
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function pushState(i,sub){HIST.push({i:i,sub:!!sub,lines:lines.slice(),A:clone(A)});}
