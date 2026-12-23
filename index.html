@@ -475,13 +475,10 @@ function trackSrc(){
 function track(t){
   try{
     if(TRACKED[t]) return; TRACKED[t]=true;
-    var tex='',st='';
-    try{ if(A.texture!==undefined){ tex=texK(); st=bridgeStance(); } }catch(e){}
     var q='?k=hij&p=hij&t='+t
       +'&r='+encodeURIComponent(trackSrc())
       +'&l='+encodeURIComponent((navigator.language||'').slice(0,12))
-      +'&d='+((window.innerWidth&&window.innerWidth<=900)?'mobile':'desktop')
-      +'&x='+encodeURIComponent(tex)+'&s='+encodeURIComponent(st);
+      +'&d='+((window.innerWidth&&window.innerWidth<=900)?'mobile':'desktop');
     var i=new Image(); i.src=TRACK_URL+q;
   }catch(e){}
 }
